@@ -1,0 +1,23 @@
+{
+  "name": "aware-et",
+  "version": "1.0.0",
+  "description": "AWARE ET – AI Enabled Offline Social Awareness Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js",
+    "serve:dist": "node dist/server.js"
+  },
+  "keywords": [
+    "social-awareness",
+    "offline-pwa",
+    "pocso",
+    "cyber-safety",
+    "constitution",
+    "helpline",
+    "ai-chatbot"
+  ],
+  "author": "AWARE ET Team",
+  "license": "ISC"
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWARE ET – AI Enabled Offline Social Awareness Application</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FF9933">
+  <!-- PWA iOS support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AWARE ET">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+
+  <!-- DYNAMIC GLASS NAVIGATION HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand" onclick="navigateToTab('home')">
+        <svg class="brand-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="256" cy="256" r="240" fill="#FFFFFF" stroke="#0A1172" stroke-width="12" />
+          <path d="M256,60 C325,60 375,102 375,190 H137 C137,102 187,60 256,60 Z" fill="#FF9933" />
+          <path d="M256,410 C298,375 375,300 375,190 H137 C137,300 214,375 256,410 Z" fill="#138808" />
+          <circle cx="256" cy="190" r="30" fill="#FFFFFF" stroke="#0A1172" stroke-width="4" />
+          <circle cx="256" cy="190" r="5" fill="#0A1172" />
+          <g stroke="#0A1172" stroke-width="1">
+            <line x1="256" y1="160" x2="256" y2="220" />
+            <line x1="226" y1="190" x2="286" y2="190" />
+            <line x1="235" y1="169" x2="277" y2="211" />
+            <line x1="235" y1="211" x2="277" y2="169" />
+          </g>
+          <path d="M256,38 C350,38 410,80 410,180 C410,290 320,370 256,420 C192,370 102,290 102,180 C102,80 162,38 256,38 Z" fill="none" stroke="#0A1172" stroke-width="6" />
+        </svg>
+        <div class="brand-text">
+          <h1 data-i18n="appName">AWARE ET</h1>
+          <span data-i18n="appSubName">AI Enabled Offline Social Awareness</span>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <!-- Desktop Nav Tabs -->
+        <nav class="nav-tabs" id="desktop-nav">
+          <button class="nav-tab active" onclick="navigateToTab('home')" data-i18n="navHome">Home</button>
+          <button class="nav-tab" onclick="navigateToTab('pocso')" data-i18n="navPocso">POCSO Laws</button>
+          <button class="nav-tab" onclick="navigateToTab('cyber')" data-i18n="navCyber">Cyber Safety</button>
+          <button class="nav-tab" onclick="navigateToTab('sexed')" data-i18n="navSexEd">Body Safety</button>
+          <button class="nav-tab" onclick="navigateToTab('rights')" data-i18n="navRights">Citizen Rights</button>
+          <button class="nav-tab" onclick="navigateToTab('helpline')" data-i18n="navHelpline">Helplines</button>
+          <button class="nav-tab" onclick="navigateToTab('quiz')" data-i18n="navQuiz">Quizzes</button>
+        </nav>
+
+        <!-- Language Selector -->
+        <div class="lang-selector">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A1172" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <select id="lang-select" class="lang-select-dropdown" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+          </select>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="mobile-nav-drawer" id="mobile-drawer">
+    <button class="nav-tab active" onclick="navigateToTab('home'); toggleMobileMenu();" data-i18n="navHome">Home</button>
+    <button class="nav-tab" onclick="navigateToTab('pocso'); toggleMobileMenu();" data-i18n="navPocso">POCSO Laws</button>
+    <button class="nav-tab" onclick="navigateToTab('cyber'); toggleMobileMenu();" data-i18n="navCyber">Cyber Safety</button>
+    <button class="nav-tab" onclick="navigateToTab('sexed'); toggleMobileMenu();" data-i18n="navSexEd">Body Safety</button>
+    <button class="nav-tab" onclick="navigateToTab('rights'); toggleMobileMenu();" data-i18n="navRights">Citizen Rights</button>
+    <button class="nav-tab" onclick="navigateToTab('helpline'); toggleMobileMenu();" data-i18n="navHelpline">Helplines</button>
+    <button class="nav-tab" onclick="navigateToTab('quiz'); toggleMobileMenu();" data-i18n="navQuiz">Quizzes</button>
+  </div>
+
+  <!-- MAIN SPA CONTENT WRAPPER -->
+  <main class="main-content" id="spa-content">
+
+    <!-- 1. HOME TAB PANEL -->
+    <div id="tab-home" class="spa-tab-panel">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h2 class="hero-title"><span data-i18n="heroTitle">Know Your Rights. Protect Your Future.</span></h2>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Empowering children, youth, parents, and rural communities across India with legal, digital, and personal safety awareness. Works 100% offline.</p>
+          
+          <div class="search-container">
+            <input type="text" id="main-search-input" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search topics, rights, or laws (e.g., OTP scam, Good Touch, POCSO)...">
+            <button class="search-btn" onclick="executeMainSearch()" data-i18n="searchBtn">Search</button>
+          </div>
+          <p class="popular-searches" data-i18n="popularSearches">Popular: 1098 Childline, UPI fraud safety, Good Touch Bad Touch, Article 21</p>
+        </div>
+      </section>
+
+      <!-- Awareness Statistics -->
+      <section class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-num">100K+</div>
+          <div class="stat-label" data-i18n="statPocso">Cases Addressed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">₹500Cr+</div>
+          <div class="stat-label" data-i18n="statCyber">Frauds Reported</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1.4B</div>
+          <div class="stat-label" data-i18n="statRights">Citizens Empowered</div>
+        </div>
+      </section>
+
+      <!-- Domain Cards Grid -->
+      <section>
+        <div class="section-header">
+          <h2 data-i18n="domainTitle">Explore Core Awareness Domains</h2>
+          <p data-i18n="domainSubtitle">Select a topic below to explore safety rules, law details, checklists, and interactive scenarios.</p>
+        </div>
+        
+        <div class="domain-grid">
+          <!-- POCSO Card -->
+          <div class="domain-card" onclick="navigateToTab('pocso')">
+            <div class="domain-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF9933" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><circle cx="12" cy="11" r="3"></circle><path d="M12 14c-2 0-3.5 1-3.5 3h7c0-2-1.5-3-3.5-3z"></path></svg>
+            </div>
+            <h3 data-i18n="domainPocsoTitle">1. POCSO & Child Protection</h3>
+            <p data-i18n="domainPocsoDesc">Understand child rights, sexual offence laws (POCSO Act 2012), and reporting guidelines for parents and teachers.</p>
+            <span class="card-action-btn"><span data-i18n="learnMore">Learn More</span> →</span>
+          </div>
+
+          <!-- Cyber Crime Card -->
+          <div class="domain-card" onclick="navigateToTab('cyber')">
+            <div class="domain-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0A1172" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path><path d="M12 15v3"></path></svg>
+            </div>
+            <h3 data-i18n="domainCyberTitle">2. Cyber Crime Awareness</h3>
+            <p data-i18n="domainCyberDesc">Protect yourself from OTP scams, phishing, fake job offers, and online frauds. Practice smart cyber habits.</p>
+            <span class="card-action-btn"><span data-i18n="learnMore">Learn More</span> →</span>
+          </div>
+
+          <!-- Body Safety Card -->
+          <div class="domain-card" onclick="navigateToTab('sexed')">
+            <div class="domain-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#138808" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+            </div>
+            <h3 data-i18n="domainSexEdTitle">3. Body Safety & Consent</h3>
+            <p data-i18n="domainSexEdDesc">Age-appropriate guidelines on Good vs. Bad touch, boundaries, and body privacy for kids, teens, and parents.</p>
+            <span class="card-action-btn"><span data-i18n="learnMore">Learn More</span> →</span>
+          </div>
+
+          <!-- Constitutional Rights Card -->
+          <div class="domain-card" onclick="navigateToTab('rights')">
+            <div class="domain-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF9933" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+            </div>
+            <h3 data-i18n="domainRightsTitle">4. Constitution & Rights</h3>
+            <p data-i18n="domainRightsDesc">Learn about the Preamble, Fundamental Rights, duties of citizens, and democracy in simplified language.</p>
+            <span class="card-action-btn"><span data-i18n="learnMore">Learn More</span> →</span>
+          </div>
+
+          <!-- Helplines Card -->
+          <div class="domain-card" onclick="navigateToTab('helpline')">
+            <div class="domain-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#138808" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+            <h3 data-i18n="domainHelplineTitle">5. Emergency Helplines</h3>
+            <p data-i18n="domainHelplineDesc">Instant access to verified national numbers (112, 1098, 1930, 1091) and quick action instructions.</p>
+            <span class="card-action-btn"><span data-i18n="learnMore">Learn More</span> →</span>
+          </div>
+
+          <!-- Dashboard progress card -->
+          <div class="domain-card" onclick="navigateToTab('quiz')">
+            <div class="domain-card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0A1172" stroke-width="2"><path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8M3 4h18M13 20V9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v11"></path></svg>
+            </div>
+            <h3 data-i18n="progressTracker">Your Learning Progress</h3>
+            <div style="margin: 0.5rem 0 1.2rem 0; font-size: 0.9rem;">
+              <p style="margin-bottom: 0.4rem;"><span data-i18n="modulesCompleted">Modules Read</span>: <strong id="progress-modules">0 / 5</strong></p>
+              <p><span data-i18n="avgQuizScore">Average Quiz Score</span>: <strong id="progress-score">N/A</strong></p>
+            </div>
+            <span class="card-action-btn"><span data-i18n="takeQuizBtn">Take Topic Quiz</span> →</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. POCSO TAB PANEL -->
+    <div id="tab-pocso" class="spa-tab-panel" style="display: none;">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h2 data-i18n="pocsoMainTitle">POCSO Act 2012 & Child Protection Laws</h2>
+            <p class="text-saffron" style="font-weight: 700; margin-top: 0.3rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#FF9933" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v8M8 12h8"></path></svg>
+        </div>
+        
+        <p class="page-intro" data-i18n="pocsoIntro">The Protection of Children from Sexual Offences (POCSO) Act, 2012, is a comprehensive law in India designed to protect children...</p>
+        
+        <div class="page-grid-2">
+          <!-- Provisions -->
+          <div class="content-block">
+            <h3 data-i18n="pocsoLawSectionTitle">Key Legal Provisions</h3>
+            <ul class="content-list">
+              <li data-i18n="pocsoLaw1"><strong>Definition of a Child:</strong> Any person under the age of 18 is legally recognized as a child.</li>
+              <li data-i18n="pocsoLaw2"><strong>Mandatory Reporting (Section 19):</strong> Any adult who suspects child abuse MUST report it...</li>
+              <li data-i18n="pocsoLaw3"><strong>Child's Privacy (Section 23):</strong> The identity of the child victim must be kept completely confidential.</li>
+              <li data-i18n="pocsoLaw4"><strong>Special Courts:</strong> POCSO cases are tried in Special Courts in a child-friendly atmosphere...</li>
+            </ul>
+          </div>
+          
+          <!-- Responsibilities -->
+          <div class="content-block">
+            <h3 data-i18n="pocsoRolesTitle">Responsibilities & Action Guidelines</h3>
+            <ul class="content-list green-bullets">
+              <li data-i18n="pocsoRoleParents"><strong>For Parents:</strong> Encourage open conversations. Watch out for sudden behavioral changes...</li>
+              <li data-i18n="pocsoRoleTeachers"><strong>For Teachers:</strong> Conduct regular child safety workshops. Be observant of child withdrawal...</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-block" style="margin-bottom: 2rem;">
+          <h3 data-i18n="pocsoReportingTitle">How to Report a Case?</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+            <div style="background: var(--white); padding: 1.2rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <h4 class="text-saffron">Childline 1098</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.5rem 0;" data-i18n="pocsoReport1">Call 1098: Childline is a 24/7 free emergency phone service...</p>
+              <button class="call-btn" onclick="dialNumber('1098')"><span data-i18n="callBtn">Call Now</span></button>
+            </div>
+            <div style="background: var(--white); padding: 1.2rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <h4 class="text-blue">Police 112</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.5rem 0;" data-i18n="pocsoReport2">Local Police (112): Visit the nearest police station...</p>
+              <button class="call-btn" style="background: var(--primary-blue);" onclick="dialNumber('112')"><span data-i18n="callBtn">Call Now</span></button>
+            </div>
+            <div style="background: var(--white); padding: 1.2rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <h4 class="text-green">POCSO e-Box</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.5rem 0;" data-i18n="pocsoReport3">Submit complaints online directly on the National Commission (NCPCR) portal...</p>
+              <button class="call-btn" style="background: var(--primary-green);" onclick="window.open('https://ncpcr.gov.in', '_blank')">NCPCR Web</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="quiz-submit-btn" onclick="startTopicQuiz('pocso')" data-i18n="takeQuizBtn">Take Topic Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CYBER CRIME TAB PANEL -->
+    <div id="tab-cyber" class="spa-tab-panel" style="display: none;">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h2 data-i18n="cyberMainTitle">Cyber Crime Awareness & Digital Safety</h2>
+            <p class="text-blue" style="font-weight: 700; margin-top: 0.3rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#0A1172" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path><path d="M12 15v3"></path></svg>
+        </div>
+        
+        <p class="page-intro" data-i18n="cyberIntro">As India goes digital, cyber criminals use sophisticated tricks to steal money...</p>
+        
+        <h3 style="margin-bottom: 1.5rem;" data-i18n="cyberScamsTitle">Common Cyber Scams & Prevention</h3>
+        <div class="page-grid-2" style="margin-bottom: 2.5rem;">
+          <div class="content-block">
+            <h4 class="text-saffron" style="font-size: 1.15rem; margin-bottom: 0.5rem;" data-i18n="cyberScam1Name">OTP & UPI Frauds</h4>
+            <p style="font-size: 0.95rem; line-height: 1.5;" data-i18n="cyberScam1Desc">Scammers call pretending to be bank officers...</p>
+          </div>
+          <div class="content-block">
+            <h4 class="text-blue" style="font-size: 1.15rem; margin-bottom: 0.5rem;" data-i18n="cyberScam2Name">Phishing & Fake Links</h4>
+            <p style="font-size: 0.95rem; line-height: 1.5;" data-i18n="cyberScam2Desc">You receive SMS/WhatsApp messages offering free gifts...</p>
+          </div>
+          <div class="content-block">
+            <h4 class="text-green" style="font-size: 1.15rem; margin-bottom: 0.5rem;" data-i18n="cyberScam3Name">Fake Job Offers</h4>
+            <p style="font-size: 0.95rem; line-height: 1.5;" data-i18n="cyberScam3Desc">Scammers advertise work-from-home jobs...</p>
+          </div>
+          <div class="content-block">
+            <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--accent-red);" data-i18n="cyberScam4Name">Cyberbullying & Social Safety</h4>
+            <p style="font-size: 0.95rem; line-height: 1.5;" data-i18n="cyberScam4Desc">Harassment, fake profiles, and blackmailing...</p>
+          </div>
+        </div>
+
+        <div class="content-block" style="margin-bottom: 2rem;">
+          <h3 data-i18n="cyberChecklistTitle">Digital Safety Checklist</h3>
+          <ul class="content-list green-bullets" style="margin-top: 1rem;">
+            <li data-i18n="cyberCheck1">Enable 2-Step Verification on WhatsApp, Google, and social media accounts.</li>
+            <li data-i18n="cyberCheck2">Use strong passwords and change them regularly.</li>
+            <li data-i18n="cyberCheck3">Never share card numbers, CVVs, expiry dates, or internet banking passwords.</li>
+            <li data-i18n="cyberCheck4">Avoid public Wi-Fi for bank transactions; use mobile data or secure home connections.</li>
+          </ul>
+        </div>
+
+        <div class="button-row">
+          <button class="quiz-submit-btn" onclick="startTopicQuiz('cyber')" data-i18n="takeQuizBtn">Take Topic Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SEXUAL EDUCATION (BODY SAFETY) TAB PANEL -->
+    <div id="tab-sexed" class="spa-tab-panel" style="display: none;">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h2 data-i18n="sexEdMainTitle">Body Safety Education & Personal Boundaries</h2>
+            <p class="text-green" style="font-weight: 700; margin-top: 0.3rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#138808" stroke-width="1.5"><path d="M12 2a5 5 0 1 0 10 0A5 5 0 1 0 12 2z"></path><path d="M12 14a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8z"></path><line x1="12" y1="10" x2="12" y2="14"></line></svg>
+        </div>
+        
+        <p class="page-intro" data-i18n="sexEdIntro">Body safety education empowers children and teenagers to protect themselves...</p>
+        
+        <div class="page-grid-2" style="margin-bottom: 2.5rem;">
+          <!-- Kids Section -->
+          <div class="content-block">
+            <h3 data-i18n="sexEdKidsTitle">For Children: Good Touch & Bad Touch</h3>
+            <p style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--text-muted);" data-i18n="sexEdKidsDesc">Your body belongs to you! Here is how to know what is safe...</p>
+            <div style="background: var(--white); padding: 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color); margin-bottom: 1rem;">
+              <p style="font-size: 0.9rem;" data-i18n="sexEdGoodTouch">Good Touch: A touch that makes you feel safe...</p>
+            </div>
+            <div style="background: var(--white); padding: 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <p style="font-size: 0.9rem;" data-i18n="sexEdBadTouch">Bad Touch: A touch that makes you feel scared...</p>
+            </div>
+          </div>
+          
+          <!-- Rules for Kids -->
+          <div class="content-block">
+            <h3 data-i18n="sexEdRuleTitle">The 3-Step Safety Rule for Kids</h3>
+            <ul class="content-list">
+              <li data-i18n="sexEdRule1"><strong>1. Say NO:</strong> Speak up loudly. Say 'No' or 'Stop'...</li>
+              <li data-i18n="sexEdRule2"><strong>2. RUN Away:</strong> Get away from that person...</li>
+              <li data-i18n="sexEdRule3"><strong>3. TELL:</strong> Talk to a trusted adult immediately...</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-block" style="margin-bottom: 2rem;">
+          <h3 data-i18n="sexEdTeensTitle">For Teenagers & Adults: Consent & Healthy Relationships</h3>
+          <ul class="content-list green-bullets" style="margin-top: 1rem;">
+            <li data-i18n="sexEdTeens1"><strong>What is Consent?</strong> Consent is a clear, voluntary, and enthusiastic agreement...</li>
+            <li data-i18n="sexEdTeens2"><strong>Online Privacy:</strong> Never share intimate photos or videos online...</li>
+            <li data-i18n="sexEdTeens3"><strong>Respect Boundaries:</strong> Respect other people's physical and digital personal space...</li>
+          </ul>
+        </div>
+
+        <div class="button-row">
+          <button class="quiz-submit-btn" onclick="startTopicQuiz('sexed')" data-i18n="takeQuizBtn">Take Topic Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. CONSTITUTION AND CITIZEN RIGHTS TAB PANEL -->
+    <div id="tab-rights" class="spa-tab-panel" style="display: none;">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h2 data-i18n="constMainTitle">Indian Constitution & Citizen Rights</h2>
+            <p class="text-saffron" style="font-weight: 700; margin-top: 0.3rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#FF9933" stroke-width="1.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+        </div>
+        
+        <p class="page-intro" data-i18n="constIntro">The Constitution of India is the supreme law book of our country...</p>
+        
+        <div class="content-block" style="margin-bottom: 2.5rem;">
+          <h3 data-i18n="constPreambleTitle">Core Democratic Values</h3>
+          <p style="font-size: 0.95rem; line-height: 1.6;" data-i18n="constPreambleDesc">Our Preamble guides our nation: Sovereign, Secular, Socialist, Democratic...</p>
+        </div>
+
+        <h3 style="margin-bottom: 1.5rem;" data-i18n="constRightsTitle">Your Fundamental Rights (Articles 12-35)</h3>
+        <div class="page-grid-2" style="margin-bottom: 2.5rem;">
+          <div class="content-block">
+            <h4 class="text-saffron" style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="constRight1Name">Right to Equality (Articles 14-18)</h4>
+            <p style="font-size: 0.9rem; line-height: 1.5;" data-i18n="constRight1Desc">All citizens are equal before the law...</p>
+          </div>
+          <div class="content-block">
+            <h4 class="text-blue" style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="constRight2Name">Right to Freedom (Articles 19-22)</h4>
+            <p style="font-size: 0.9rem; line-height: 1.5;" data-i18n="constRight2Desc">Includes freedom of speech, peaceful assembly...</p>
+          </div>
+          <div class="content-block">
+            <h4 class="text-green" style="font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="constRight3Name">Right against Exploitation (Articles 23-24)</h4>
+            <p style="font-size: 0.9rem; line-height: 1.5;" data-i18n="constRight3Desc">Bans human trafficking, forced labor...</p>
+          </div>
+          <div class="content-block">
+            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent-red);" data-i18n="constRight4Name">Right to Constitutional Remedies (Article 32)</h4>
+            <p style="font-size: 0.9rem; line-height: 1.5;" data-i18n="constRight4Desc">Dr. B.R. Ambedkar called this the 'Heart and Soul'...</p>
+          </div>
+        </div>
+
+        <div class="content-block" style="margin-bottom: 2rem;">
+          <h3 data-i18n="constDutiesTitle">Fundamental Duties (Article 51A)</h3>
+          <ul class="content-list green-bullets" style="margin-top: 1rem;">
+            <li data-i18n="constDuty1">Abide by the Constitution, and respect the National Flag and National Anthem.</li>
+            <li data-i18n="constDuty2">Protect and improve the natural environment, including forests, lakes, rivers...</li>
+            <li data-i18n="constDuty3">Promote harmony and the spirit of common brotherhood among all people.</li>
+            <li data-i18n="constDuty4">Safeguard public property and abjure violence.</li>
+          </ul>
+        </div>
+
+        <div class="button-row">
+          <button class="quiz-submit-btn" onclick="startTopicQuiz('rights')" data-i18n="takeQuizBtn">Take Topic Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. EMERGENCY HELPLINE SERVICES TAB PANEL -->
+    <div id="tab-helpline" class="spa-tab-panel" style="display: none;">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h2 data-i18n="helplineMainTitle">Emergency Helplines & First-Response Guidelines</h2>
+            <p class="text-blue" style="font-weight: 700; margin-top: 0.3rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D9381E" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </div>
+        
+        <p class="page-intro" data-i18n="helplineIntro">In times of trouble, quick action can save lives...</p>
+        
+        <h3 style="margin-bottom: 1.5rem;" data-i18n="helplineListTitle">Primary Indian Emergency Numbers</h3>
+        <div class="helpline-grid">
+          <!-- 112 -->
+          <div class="helpline-card">
+            <h3 data-i18n="help1Name">National Emergency Number</h3>
+            <div class="helpline-num">112</div>
+            <p data-i18n="help1Desc">Single emergency number for police, fire, health...</p>
+            <button class="call-btn" onclick="dialNumber('112')"><span data-i18n="callBtn">Call Now</span></button>
+          </div>
+          
+          <!-- 1098 -->
+          <div class="helpline-card">
+            <h3 data-i18n="help2Name">Child Helpline</h3>
+            <div class="helpline-num">1098</div>
+            <p data-i18n="help2Desc">Dedicated emergency support service for children...</p>
+            <button class="call-btn" onclick="dialNumber('1098')"><span data-i18n="callBtn">Call Now</span></button>
+          </div>
+          
+          <!-- 1930 -->
+          <div class="helpline-card">
+            <h3 data-i18n="help3Name">National Cyber Crime Helpline</h3>
+            <div class="helpline-num">1930</div>
+            <p data-i18n="help3Desc">Call immediately (within 2 hours) if you lose money...</p>
+            <button class="call-btn" onclick="dialNumber('1930')"><span data-i18n="callBtn">Call Now</span></button>
+          </div>
+          
+          <!-- 1091 -->
+          <div class="helpline-card">
+            <h3 data-i18n="help4Name">Women Helpline</h3>
+            <div class="helpline-num">1091</div>
+            <p data-i18n="help4Desc">Direct helpline for women facing domestic violence...</p>
+            <button class="call-btn" onclick="dialNumber('1091')"><span data-i18n="callBtn">Call Now</span></button>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3 data-i18n="helplineStepsTitle">Emergency Response Guidelines</h3>
+          <ul class="content-list" style="margin-top: 1rem;">
+            <li data-i18n="helpStep1"><strong>Stay Calm & Find Safety:</strong> Move away from immediate danger before calling.</li>
+            <li data-i18n="helpStep2"><strong>Give Clear Information:</strong> State your name, exact location, and description...</li>
+            <li data-i18n="helpStep3"><strong>Follow Instructions:</strong> Listen carefully to the dispatcher's advice.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. QUIZZES AND ASSESSMENT TAB PANEL -->
+    <div id="tab-quiz" class="spa-tab-panel" style="display: none;">
+      <div class="page-container">
+        <div class="page-header-row">
+          <div>
+            <h2 data-i18n="navQuiz">Quizzes & Assessments</h2>
+            <p class="text-saffron" style="font-weight: 700; margin-top: 0.3rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#FF9933" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+
+        <!-- Welcome/Topic Select View -->
+        <div class="quiz-welcome" id="quiz-selection-view">
+          <h3 style="margin-bottom: 0.5rem;" data-i18n="quizSelectTitle">Choose a Domain to Test Your Knowledge</h3>
+          <p style="color: var(--text-muted); margin-bottom: 2rem;" data-i18n="quizSelectDesc">Taking quizzes helps reinforce what you have learned. Answer all questions to get safety recommendations.</p>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; text-align: left; margin-bottom: 2rem;">
+            <div class="helpline-card" style="cursor: pointer; padding: 1.2rem;" onclick="startTopicQuiz('pocso')">
+              <h4 data-i18n="navPocso">POCSO Laws</h4>
+              <p style="margin: 0.4rem 0;" id="score-pocso">Status: Not Attempted</p>
+              <button class="call-btn" style="background: var(--primary-saffron); width: 100%;">Start</button>
+            </div>
+            <div class="helpline-card" style="cursor: pointer; padding: 1.2rem;" onclick="startTopicQuiz('cyber')">
+              <h4 data-i18n="navCyber">Cyber Safety</h4>
+              <p style="margin: 0.4rem 0;" id="score-cyber">Status: Not Attempted</p>
+              <button class="call-btn" style="background: var(--primary-blue); width: 100%;">Start</button>
+            </div>
+            <div class="helpline-card" style="cursor: pointer; padding: 1.2rem;" onclick="startTopicQuiz('sexed')">
+              <h4 data-i18n="navSexEd">Body Safety</h4>
+              <p style="margin: 0.4rem 0;" id="score-sexed">Status: Not Attempted</p>
+              <button class="call-btn" style="background: var(--primary-green); width: 100%;">Start</button>
+            </div>
+            <div class="helpline-card" style="cursor: pointer; padding: 1.2rem;" onclick="startTopicQuiz('rights')">
+              <h4 data-i18n="navRights">Citizen Rights</h4>
+              <p style="margin: 0.4rem 0;" id="score-rights">Status: Not Attempted</p>
+              <button class="call-btn" style="background: var(--primary-blue); width: 100%;">Start</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Quiz View -->
+        <div class="quiz-dashboard" id="quiz-active-view" style="display: none;">
+          <div class="quiz-card">
+            <div class="quiz-header">
+              <h3 id="quiz-domain-title">POCSO Laws Quiz</h3>
+              <span id="quiz-question-counter"><span data-i18n="quizQCounter">Question</span> 1 / 5</span>
+            </div>
+            
+            <p class="question-text" id="quiz-question-text">What is the legal age of a child under the POCSO Act?</p>
+            
+            <div class="options-container" id="quiz-options-container">
+              <!-- Dynamically populated options -->
+            </div>
+
+            <!-- Quiz Explanations / Feedback Alert -->
+            <div class="quiz-feedback" id="quiz-feedback-box" style="display: none;">
+              <!-- Populated dynamically -->
+            </div>
+
+            <button class="quiz-submit-btn" id="quiz-action-btn" onclick="submitActiveAnswer()" data-i18n="submitAnswer">Submit Answer</button>
+          </div>
+
+          <!-- Personalized Recommender Panel -->
+          <div class="quiz-recommendations">
+            <h3 data-i18n="recommendationTitle">Personalized Recommendations</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;" data-i18n="recommendationDesc">Based on your quiz performance, we suggest focusing on these safety topics:</p>
+            <div class="rec-list" id="quiz-rec-list">
+              <!-- Dynamically populated recommendations -->
+              <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 1.5rem 0;" data-i18n="noQuizData">No quiz scores recorded yet. Complete a quiz to see your progress here!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FLOATING SOS PANIC SYSTEM -->
+  <button class="sos-fab" onclick="openSosModal()" aria-label="Emergency SOS">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      <line x1="12" y1="9" x2="12" y2="13"></line>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </svg>
+  </button>
+
+  <div class="modal-overlay" id="sos-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="sosModalTitle">Emergency Assistance Panel</h2>
+        <button class="modal-close-icon" onclick="closeSosModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p data-i18n="sosModalDesc">If you are in immediate danger or need to report a crime, call the direct emergency lines below or trigger the audio alert to draw attention.</p>
+        
+        <div class="sos-alert-box">
+          <h4 class="text-saffron" data-i18n="sosAlertLabel">Trigger Audio Alarm Sound</h4>
+          <button class="sos-sound-btn" id="sos-alarm-btn" onclick="toggleEmergencyAlarm()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+            <span id="sos-alarm-text" data-i18n="sosAlertLabel">Trigger Audio Alarm Sound</span>
+          </button>
+        </div>
+
+        <div class="modal-helplines">
+          <div class="modal-help-item">
+            <div>
+              <strong data-i18n="help1Name">National Emergency</strong>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Police, Fire, Health</div>
+            </div>
+            <button class="call-btn" style="background: var(--accent-red);" onclick="dialNumber('112')">112</button>
+          </div>
+          <div class="modal-help-item">
+            <div>
+              <strong data-i18n="help2Name">Child Helpline</strong>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Kids Abuse & Protection</div>
+            </div>
+            <button class="call-btn" style="background: var(--primary-saffron);" onclick="dialNumber('1098')">1098</button>
+          </div>
+          <div class="modal-help-item">
+            <div>
+              <strong data-i18n="help3Name">Cyber Crime</strong>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Online Scams & Frauds</div>
+            </div>
+            <button class="call-btn" style="background: var(--primary-blue);" onclick="dialNumber('1930')">1930</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING OFFLINE CHATBOT WIDGET -->
+  <button class="chat-fab" id="chat-open-btn" onclick="toggleChatPanel()" aria-label="Open Chatbot">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <div class="chat-panel" id="chat-widget">
+    <div class="chat-header">
+      <h3 data-i18n="chatTitle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        AWARE-Bot <span class="chat-status"></span>
+      </h3>
+      <button class="chat-close-btn" onclick="toggleChatPanel()">&times;</button>
+    </div>
+    
+    <div class="chat-messages" id="chat-messages-box">
+      <div class="chat-bubble bot" id="chat-bot-welcome-msg">
+        Namaste! I am AWARE-Bot. Ask me anything about child protection, online safety, body boundaries, or citizen rights...
+      </div>
+    </div>
+
+    <!-- Quick Suggestions Row -->
+    <div class="chat-suggestions-row" id="chat-suggestions-box">
+      <button class="chat-suggestion-chip" onclick="handleSuggestionClick('What is POCSO Act?')" data-i18n="chatSuggestion1">What is POCSO Act?</button>
+      <button class="chat-suggestion-chip" onclick="handleSuggestionClick('How to report cyber fraud?')" data-i18n="chatSuggestion2">How to report cyber fraud?</button>
+      <button class="chat-suggestion-chip" onclick="handleSuggestionClick('What is bad touch?')" data-i18n="chatSuggestion3">What is bad touch?</button>
+    </div>
+
+    <!-- Input Footer -->
+    <div class="chat-input-row">
+      <input type="text" id="chat-user-input" class="chat-input" data-i18n-placeholder="chatInputPlaceholder" placeholder="Ask a question..." onkeypress="handleChatKeyPress(event)">
+      <button class="chat-send-btn" onclick="sendChatMessage()" data-i18n="chatSendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- MODERN PROFESSIONAL FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <h2 data-i18n="appName">AWARE ET</h2>
+        <p style="margin-bottom: 1rem;" data-i18n="appSubName">AI Enabled Offline Social Awareness</p>
+        <div class="flag-strip">
+          <div class="flag-orange"></div>
+          <div class="flag-white"></div>
+          <div class="flag-green"></div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="domainTitle">Awareness Domains</h4>
+        <ul>
+          <li><a onclick="navigateToTab('pocso')" data-i18n="navPocso">POCSO Laws</a></li>
+          <li><a onclick="navigateToTab('cyber')" data-i18n="navCyber">Cyber Safety</a></li>
+          <li><a onclick="navigateToTab('sexed')" data-i18n="navSexEd">Body Safety</a></li>
+          <li><a onclick="navigateToTab('rights')" data-i18n="navRights">Citizen Rights</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Helplines & Action</h4>
+        <ul>
+          <li><a onclick="navigateToTab('helpline')" data-i18n="navHelpline">Emergency Directory</a></li>
+          <li><a onclick="navigateToTab('quiz')" data-i18n="navQuiz">Take Assessment</a></li>
+          <li><a onclick="openSosModal()" class="text-saffron">SOS Trigger</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 AWARE ET. Empowering citizens across India. Works completely offline.</p>
+      <p>Made with Pride in India 🇮🇳</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT INCLUSIONS -->
+  <script src="translations.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="app.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker registered successfully!', reg.scope))
+          .catch((err) => console.error('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
